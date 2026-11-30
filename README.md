@@ -20,6 +20,9 @@ A quantum computing and Qiskit Q&A dataset, adapted into friendly Hinglish expla
 
 ## Known limitations
 - Adapted answers are generated text. Some code samples use older Qiskit APIs such as `execute()`, which was removed in Qiskit 1.0. Review code before using it.
+
+- ## Live app
+- https://quantum-tutor-data-studio-gdzszvtqx6zeutrdnbot4v.streamlit.app/
 - Small dataset (64 rows), built for the CodeDia 2026 timeframe.
 
 ## Run it
