@@ -1,0 +1,65 @@
+prompt,completion
+What is a qubit?,"A qubit is the basic unit of quantum information. Unlike a classical bit that is 0 or 1, a qubit can be in a superposition of |0> and |1> until it is measured."
+What is superposition?,"Superposition means a qubit can be in a combination of |0> and |1> at the same time, described by complex amplitudes. Measuring it gives 0 or 1 with probabilities set by those amplitudes."
+What is entanglement?,Entanglement is a correlation between qubits such that the state of the whole system cannot be written as separate states of each qubit. Measuring one qubit immediately tells you about the other.
+What does the Hadamard gate do?,The Hadamard (H) gate turns |0> into (|0>+|1>)/sqrt(2) and |1> into (|0>-|1>)/sqrt(2). It is the standard way to create an equal superposition.
+What does the CNOT gate do?,CNOT is a two-qubit gate with a control and a target. It flips the target qubit only if the control qubit is |1>. It is used to create entanglement.
+What does the X gate do?,"The X gate is the quantum NOT gate. It swaps |0> and |1>, rotating the qubit by 180 degrees around the X axis of the Bloch sphere."
+What do the Z and Y gates do?,The Z gate flips the phase of |1> (|1> becomes -|1>) and leaves |0> unchanged. The Y gate is a rotation around the Y axis that flips the bit and adds a phase.
+What is the Bloch sphere?,"The Bloch sphere is a geometric picture of a single qubit state. |0> is the north pole, |1> is the south pole, and every other pure state is a point on the surface."
+How do I create a quantum circuit in Qiskit?,"Import QuantumCircuit from qiskit and create one with the number of qubits and classical bits, for example qc = QuantumCircuit(2, 2). Then add gates like qc.h(0) and qc.cx(0, 1)."
+How do I create a Bell state in Qiskit?,"Make a 2-qubit circuit, apply qc.h(0) and then qc.cx(0, 1). Measuring gives 00 or 11 with about 50 percent probability each."
+How do I measure qubits in Qiskit?,"Use qc.measure(qubit, classical_bit) or qc.measure_all(), which adds a classical register and measures every qubit."
+How do I draw a circuit in Qiskit?,"Call qc.draw(). Use qc.draw('mpl') for a Matplotlib image, which needs matplotlib installed."
+How do I run a circuit on a simulator in Qiskit?,"Install qiskit-aer, create an AerSimulator, transpile your circuit for it, run it with a number of shots, and read the counts from the result."
+What are shots in Qiskit?,"Shots are the number of times a circuit is run and measured. Because measurement is probabilistic, you need many shots to estimate the output probabilities."
+What is transpilation in Qiskit?,"Transpilation rewrites your circuit so it uses only the gates a specific backend supports and fits its qubit connectivity, while optimizing the circuit size."
+What happened to execute() in Qiskit?,"The execute() function was removed in Qiskit 1.0. Use transpile() with backend.run(), or use the primitives like Sampler and Estimator instead."
+What are Qiskit primitives?,Primitives are high-level interfaces for running circuits. Sampler returns measurement outcomes and Estimator returns expectation values of observables.
+What is the Sampler primitive used for?,"Sampler runs a circuit and returns the distribution of measured bitstrings, so it is used when you care about measurement outcomes."
+What is the Estimator primitive used for?,"Estimator computes the expectation value of an observable for a circuit, which is the typical need in chemistry and optimization algorithms."
+What is IBM Quantum?,"IBM Quantum is IBM's cloud platform that gives access to real quantum computers and simulators, which you can program using Qiskit."
+What is noise in quantum computing?,Noise is unwanted disturbance from the environment or imperfect gates that corrupts quantum states and causes errors in results.
+What is decoherence?,"Decoherence is the loss of quantum behavior when a qubit interacts with its environment, causing superposition and entanglement to decay over time."
+What is quantum error correction?,Quantum error correction spreads one logical qubit across many physical qubits so errors can be detected and fixed without measuring the stored information directly.
+What is the no-cloning theorem?,The no-cloning theorem says it is impossible to make an exact copy of an unknown quantum state. This is why quantum information cannot be freely copied.
+What is quantum teleportation?,Quantum teleportation transfers an unknown qubit state from one place to another using a shared entangled pair and two classical bits of communication. No matter is moved.
+What is the difference between a classical and a quantum computer?,"A classical computer uses bits that are 0 or 1. A quantum computer uses qubits with superposition and entanglement, which helps some problems but not all."
+Will quantum computers replace classical computers?,"No. Quantum computers are expected to help with specific problems such as simulation and factoring, while classical computers remain better for everyday tasks."
+What is Shor's algorithm?,Shor's algorithm factors large integers efficiently on a quantum computer. It threatens RSA encryption if large fault-tolerant quantum computers are built.
+What is Grover's algorithm?,"Grover's algorithm searches an unsorted list of N items in about the square root of N steps, a quadratic speedup over classical search."
+What is the Deutsch-Jozsa algorithm?,"It decides whether a function is constant or balanced using a single query, while a classical deterministic method needs many. It is an early example of quantum advantage."
+What is the quantum Fourier transform?,The quantum Fourier transform is the quantum version of the discrete Fourier transform. It is a key part of Shor's algorithm and phase estimation.
+What is quantum phase estimation?,Quantum phase estimation finds the eigenvalue phase of a unitary operator. It is a subroutine in many quantum algorithms.
+What is VQE?,The Variational Quantum Eigensolver is a hybrid algorithm that uses a quantum circuit with adjustable parameters and a classical optimizer to estimate the lowest energy of a system.
+What is QAOA?,The Quantum Approximate Optimization Algorithm is a hybrid method for combinatorial optimization problems such as MaxCut.
+What is a variational quantum algorithm?,It is a hybrid approach where a parameterized quantum circuit is tuned by a classical optimizer to minimize a cost function. It suits noisy near-term devices.
+What is NISQ?,NISQ stands for Noisy Intermediate-Scale Quantum. It describes today's devices with tens to hundreds of noisy qubits and no full error correction.
+What is quantum advantage?,Quantum advantage means a quantum computer solves a problem meaningfully faster or better than the best known classical methods.
+What is quantum supremacy?,"Quantum supremacy is the demonstration that a quantum device performs a task that is practically impossible for classical computers, even if the task has no practical use."
+What is a quantum gate?,"A quantum gate is an operation on one or more qubits, represented by a unitary matrix. Gates are reversible."
+What is a unitary matrix?,A unitary matrix preserves the length of a vector. In quantum computing it ensures probabilities still sum to 1 after a gate is applied.
+What is a quantum register?,A quantum register is a group of qubits treated together. An n-qubit register has 2 to the power n basis states.
+Why is the state space exponential?,"The state of n qubits needs 2^n complex amplitudes, so classical simulation gets harder very quickly as qubits are added."
+How many qubits can I simulate on my laptop?,A typical laptop can simulate roughly 25 to 30 qubits with a statevector simulator. Memory doubles with every extra qubit.
+What is a statevector?,"A statevector is the list of complex amplitudes describing a pure quantum state. Simulators can return it directly, but real hardware cannot."
+What is the difference between a statevector simulator and a QASM simulator?,A statevector simulator gives exact amplitudes without sampling. A QASM-style simulator mimics hardware by sampling measurement outcomes.
+What is a quantum register vs a classical register in Qiskit?,A QuantumRegister holds qubits and a ClassicalRegister holds the bits that store measurement results.
+What does qc.measure_all() do?,It adds a new classical register matching the number of qubits and measures every qubit into it.
+How do I get counts from a Qiskit result?,"With the older run API call result.get_counts(). With Sampler, read the quasi-distribution or counts from the primitive result."
+What is a parameterized circuit in Qiskit?,"It is a circuit that has symbolic Parameter objects in place of fixed gate angles, which you bind to numbers before running."
+What is a rotation gate?,"Rotation gates RX, RY and RZ rotate the qubit state around the X, Y or Z axis of the Bloch sphere by a chosen angle."
+What is the phase of a qubit?,Phase is the relative angle between the amplitudes of |0> and |1>. It does not change measurement probabilities directly but matters for interference.
+What is interference in quantum computing?,Interference is when amplitudes add or cancel. Quantum algorithms are designed so wrong answers cancel and right answers reinforce.
+What is a measurement in quantum mechanics?,Measurement extracts a classical result from a qubit and collapses its state to the measured outcome.
+What is post-quantum cryptography?,"Post-quantum cryptography is classical encryption designed to resist attacks by quantum computers, such as lattice-based schemes."
+What is quantum key distribution?,"Quantum key distribution, like BB84, lets two parties share a secret key using quantum states. Eavesdropping disturbs the states and can be detected."
+What is BB84?,BB84 is the first quantum key distribution protocol. It uses random bases to encode bits in photon polarization so an eavesdropper is detected.
+What is a trapped ion qubit?,A trapped ion qubit uses the internal states of individual ions held by electromagnetic fields. These qubits have long coherence times.
+What is a superconducting qubit?,A superconducting qubit is a tiny circuit cooled near absolute zero that behaves quantumly. IBM and Google use this approach.
+Why do quantum computers need to be so cold?,Superconducting qubits need extremely low temperatures to reduce thermal noise and keep the circuits superconducting and coherent.
+What is a logical qubit?,A logical qubit is an error-protected qubit encoded across many physical qubits using error correction.
+What is the surface code?,The surface code is a leading error correction scheme that arranges qubits on a 2D grid and checks for errors using nearby measurements.
+How do I get started learning quantum computing?,"Learn basic linear algebra and complex numbers, then try the free Qiskit textbook and run small circuits like a Bell state on a simulator."
+What math do I need for quantum computing?,"Mainly linear algebra: vectors, matrices, tensor products, and eigenvalues, plus complex numbers and basic probability."
+What is the tensor product?,The tensor product combines the states or operators of separate qubits into one larger system. It is how multi-qubit states are built.
